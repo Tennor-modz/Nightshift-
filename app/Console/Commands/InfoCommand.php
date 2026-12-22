@@ -29,7 +29,8 @@ class InfoCommand extends Command
         $this->table([], [
             ['Panel Version', $this->config->get('app.version')],
             ['Latest Version', $this->versionService->getPanel()],
-            ['Up-to-Date', $this->versionService->isLatestPanel() ? 'Yes' : $this->formatText('No', 'bg=red')],
+            ['Supported Line', $this->versionService->getPanelLine() . '.x (latest: ' . $this->versionService->getSupportedPanel() . ')'],
+            ['Up-to-Date', $this->versionService->isLatestSupportedPanel() ? 'Yes' : $this->formatText('No', 'bg=red')],
             ['Unique Identifier', $this->config->get('pterodactyl.service.author')],
         ], 'compact');
 

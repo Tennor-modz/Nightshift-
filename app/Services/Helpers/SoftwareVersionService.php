@@ -80,6 +80,38 @@ class SoftwareVersionService
         return version_compare($version, $this->getDaemon()) >= 0;
     }
 
+
+    /**
+     * Get the Pterodactyl release line that this Nightshift build targets (e.g. 1.15).
+     */
+    public function getPanelLine(): string
+    {
+        return (string) config('app.fork-panel-line', '1.15');
+    }
+
+    /**
+     * Get the latest Pterodactyl release inside the line this Nightshift build targets.
+     */
+    public function getSupportedPanel(): string
+    {
+        return (string) config('app.fork-panel-latest', config('app.version'));
+    }
+
+    /**
+     * Determine if the running panel is up-to-date within the release line Nightshift supports.
+     * A newer major line upstream (2.x) is a different product line and must not be
+     * reported as a required upgrade for this theme.
+     */
+    public function isLatestSupportedPanel(): bool
+    {
+        if (config('app.version') === 'canary') {
+            return true;
+        }
+
+        return str_starts_with((string) config('app.version'), $this->getPanelLine() . '.')
+            && version_compare((string) config('app.version'), $this->getSupportedPanel()) >= 0;
+    }
+
     /**
      * Keeps the versioning cache up-to-date with the latest results from the CDN.
      */

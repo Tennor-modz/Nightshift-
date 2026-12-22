@@ -21,12 +21,21 @@
                 <h3 class="box-title">System Information</h3>
             </div>
             <div class="box-body nightshift-admin-system-copy">
-                @if ($version->isLatestPanel())
+                                @php
+                    $panelLine = $version->getPanelLine();
+                    $supportedPanel = $version->getSupportedPanel();
+                    $upstreamPanel = $version->getPanel();
+                    $upstreamNewer = version_compare($upstreamPanel, $supportedPanel) > 0;
+                @endphp
+                @if ($version->isLatestSupportedPanel())
                     <span class="nightshift-admin-status"><i class="fa fa-check-circle"></i> System nominal</span>
-                    You are running Nightshift <code>{{ config('app.fork-version') }}</code> based on Pterodactyl Panel version <code>{{ config('app.version') }}</code>. Your panel is up-to-date!
+                    You are running Nightshift <code>{{ config('app.fork-version') }}</code> based on Pterodactyl Panel version <code>{{ config('app.version') }}</code>, the latest release in the {{ $panelLine }}.x line Nightshift supports. Your panel is up-to-date!
+                    @if ($upstreamNewer)
+                        <br><small>Upstream Pterodactyl <code>{{ $upstreamPanel }}</code> is a new major line. Nightshift {{ config('app.fork-version') }} stays pinned to {{ $panelLine }}.x until the theme is ported to it.</small>
+                    @endif
                 @else
                     <span class="nightshift-admin-status nightshift-admin-status-warning"><i class="fa fa-exclamation-triangle"></i> Update available</span>
-                    Your panel is <strong>not up-to-date!</strong> The latest version is <a href="https://github.com/Pterodactyl/Panel/releases/v{{ $version->getPanel() }}" target="_blank"><code>{{ $version->getPanel() }}</code></a> and you are currently running version <code>{{ config('app.version') }}</code>. Nightshift is pinned to Pterodactyl Panel 1.15.1.
+                    Your panel is <strong>not up-to-date!</strong> The latest supported version is <a href="https://github.com/Pterodactyl/Panel/releases/v{{ $supportedPanel }}" target="_blank"><code>{{ $supportedPanel }}</code></a> and you are currently running version <code>{{ config('app.version') }}</code>. Nightshift {{ config('app.fork-version') }} is pinned to the Pterodactyl Panel {{ $panelLine }}.x line.
                 @endif
             </div>
         </div>

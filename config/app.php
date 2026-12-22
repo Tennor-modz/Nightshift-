@@ -22,6 +22,11 @@ return [
 
     'fork-version' => '1.1.0-nightshift',
 
+    // Pterodactyl release line this Nightshift build targets; used by the update check
+    // so a new major upstream line (2.x) is not reported as a required upgrade.
+    'fork-panel-line' => '1.15',
+    'fork-panel-latest' => '1.15.3',
+
     /*
     |--------------------------------------------------------------------------
     | Application Name
