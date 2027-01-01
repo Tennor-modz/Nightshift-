@@ -42,7 +42,7 @@
     }
 
     &:disabled {
-        @apply bg-amber-500/25 text-neutral-300/70;
+        @apply bg-gray-700/70 text-neutral-500;
     }
 }
 

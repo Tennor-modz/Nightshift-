@@ -91,7 +91,7 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
             <StatBlock
                 icon={faMicrochip}
                 title={'CPU load'}
-                progress={offline ? undefined : percentOf(stats.cpu, limits.cpu)}
+                progress={offline ? undefined : percentOf(stats.cpu, limits.cpu) ?? null}
             >
                 {offline ? (
                     <span className={'text-gray-400'}>Offline</span>
@@ -102,7 +102,7 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
             <StatBlock
                 icon={faMemory}
                 title={'Memory'}
-                progress={offline ? undefined : percentOf(stats.memory, limits.memory * 1024 * 1024)}
+                progress={offline ? undefined : percentOf(stats.memory, limits.memory * 1024 * 1024) ?? null}
             >
                 {offline ? (
                     <span className={'text-gray-400'}>Offline</span>
@@ -113,7 +113,7 @@ const ServerDetailsBlock = ({ className }: { className?: string }) => {
             <StatBlock
                 icon={faHdd}
                 title={'Disk'}
-                progress={percentOf(stats.disk, limits.disk * 1024 * 1024)}
+                progress={percentOf(stats.disk, limits.disk * 1024 * 1024) ?? null}
             >
                 <Limit limit={textLimits.disk}>{bytesToString(stats.disk)}</Limit>
             </StatBlock>

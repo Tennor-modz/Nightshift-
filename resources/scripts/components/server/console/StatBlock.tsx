@@ -11,16 +11,21 @@ interface StatBlockProps {
     icon: IconDefinition;
     children: React.ReactNode;
     className?: string;
-    progress?: number;
+    progress?: number | null;
 }
 
 export default ({ title, copyOnClick, icon, className, children, progress }: StatBlockProps) => {
     const { fontSize, ref } = useFitText({ minFontSize: 9, maxFontSize: 500 });
+    const showTrack = progress !== undefined;
     const percent = typeof progress === 'number' ? Math.min(100, Math.max(0, progress)) : null;
 
     return (
         <CopyOnClick text={copyOnClick}>
-            <div className={classNames('nightshift-stat', className, { 'is-alarm': percent !== null && percent >= 90 })}>
+            <div
+                className={classNames('nightshift-stat', className, {
+                    'is-alarm': percent !== null && percent >= 90,
+                })}
+            >
                 <div className={'nightshift-stat-top'}>
                     <span className={'nightshift-stat-icon'} aria-hidden={'true'}>
                         <Icon icon={icon} />
@@ -30,12 +35,14 @@ export default ({ title, copyOnClick, icon, className, children, progress }: Sta
                 <div className={'nightshift-stat-value'} ref={ref} style={{ fontSize }}>
                     {children}
                 </div>
-                {percent !== null && (
-                    <div className={'nightshift-stat-track'}>
-                        <div
-                            className={classNames('nightshift-stat-fill', { 'is-warn': percent >= 80 })}
-                            style={{ width: `${percent}%` }}
-                        />
+                {showTrack && (
+                    <div className={classNames('nightshift-stat-track', { 'is-unlimited': percent === null })}>
+                        {percent !== null && (
+                            <div
+                                className={classNames('nightshift-stat-fill', { 'is-warn': percent >= 80 })}
+                                style={{ width: `${percent}%` }}
+                            />
+                        )}
                     </div>
                 )}
             </div>
