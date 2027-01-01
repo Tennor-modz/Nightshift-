@@ -24,8 +24,8 @@ return [
 
     // Pterodactyl release line this Nightshift build reports against. The admin dashboard
     // and `php artisan p:info` compare the running panel with the newest upstream release.
-    'fork-panel-line' => '2.0',
-    'fork-panel-latest' => '2.0.0',
+    'fork-panel-line' => '1.15',
+    'fork-panel-latest' => '1.15.3',
 
     /*
     |--------------------------------------------------------------------------
