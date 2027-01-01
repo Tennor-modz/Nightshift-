@@ -614,3 +614,74 @@
     color: #c3d1dc;
     font-size: 0.72rem;
 }
+
+/* ==========================================================================
+   Admin tables, buttons and page headers on narrow screens
+   ========================================================================== */
+
+.nightshift-admin .content-header h1 {
+    display: block;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-bottom: 0.35rem;
+}
+
+.nightshift-admin .content-header h1 small,
+.nightshift-admin .content-header h1 p {
+    display: block;
+    margin-top: 0.35rem;
+    color: #8795a5;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.nightshift-admin .box-body {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nightshift-admin table.table {
+    width: 100%;
+    min-width: 34rem;
+}
+
+.nightshift-admin table.table th,
+.nightshift-admin table.table td {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.nightshift-admin .btn {
+    border-radius: 0.55rem;
+    font-weight: 600;
+    font-size: 0.78rem;
+    border: 1px solid transparent;
+}
+
+.nightshift-admin .btn-primary,
+.nightshift-admin .btn-info {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border-color: #d97706;
+    color: #241504;
+}
+
+.nightshift-admin .btn-primary:hover,
+.nightshift-admin .btn-info:hover,
+.nightshift-admin .btn-primary:focus,
+.nightshift-admin .btn-info:focus {
+    background: linear-gradient(135deg, #fbbf24, #fb923c);
+    border-color: #d97706;
+    color: #241504;
+}
+
+.nightshift-admin .btn-default {
+    background: rgba(23, 33, 44, 0.92);
+    border-color: rgba(160, 178, 198, 0.2);
+    color: #d7e3ec;
+}
+
+.nightshift-admin .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border-color: #b91c1c;
+    color: #fff;
+}
