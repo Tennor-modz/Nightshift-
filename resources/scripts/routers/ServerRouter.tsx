@@ -74,8 +74,7 @@ export default () => {
                 )
             ) : (
                 <>
-                    <CSSTransition timeout={150} classNames={'fade'} appear in>
-                        <Sidebar>
+                    <div className={'nightshift-server-tabs'} role={'tablist'} aria-label={'Server sections'}>
                             {routes.server
                                 .filter((route) => !!route.name)
                                 .map((route) =>
@@ -106,8 +105,7 @@ export default () => {
                                     Admin
                                 </a>
                             )}
-                        </Sidebar>
-                    </CSSTransition>
+                    </div>
                     <InstallListener />
                     <TransferListener />
                     <WebsocketHandler />

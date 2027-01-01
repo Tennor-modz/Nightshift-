@@ -2006,3 +2006,53 @@ a[class*='bg-']:hover {
         height: 2.1rem;
     }
 }
+
+/* ==========================================================================
+   In-server navigation as tabs
+   ========================================================================== */
+
+.nightshift-server-tabs {
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    max-width: 1200px;
+    margin: 0 auto 0.9rem;
+    padding: 0.45rem;
+    border: 1px solid rgba(160, 178, 198, 0.14);
+    border-radius: 0.8rem;
+    background: rgba(11, 16, 23, 0.92);
+    scrollbar-width: none;
+}
+
+.nightshift-server-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.nightshift-server-tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.55rem;
+    color: #8795a5 !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.nightshift-server-tabs a .icon {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.78rem;
+}
+
+.nightshift-server-tabs a:hover {
+    color: #e6eef5 !important;
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.nightshift-server-tabs a.active {
+    color: #241504 !important;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+}
