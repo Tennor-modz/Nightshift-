@@ -22,10 +22,10 @@ return [
 
     'fork-version' => '1.1.0-nightshift',
 
-    // Pterodactyl release line this Nightshift build targets; used by the update check
-    // so a new major upstream line (2.x) is not reported as a required upgrade.
-    'fork-panel-line' => '1.15',
-    'fork-panel-latest' => '1.15.3',
+    // Pterodactyl release line this Nightshift build reports against. The admin dashboard
+    // and `php artisan p:info` compare the running panel with the newest upstream release.
+    'fork-panel-line' => '2.0',
+    'fork-panel-latest' => '2.0.0',
 
     /*
     |--------------------------------------------------------------------------

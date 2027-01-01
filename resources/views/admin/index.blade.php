@@ -21,21 +21,42 @@
                 <h3 class="box-title">System Information</h3>
             </div>
             <div class="box-body nightshift-admin-system-copy">
-                                @php
-                    $panelLine = $version->getPanelLine();
-                    $supportedPanel = $version->getSupportedPanel();
-                    $upstreamPanel = $version->getPanel();
-                    $upstreamNewer = version_compare($upstreamPanel, $supportedPanel) > 0;
+                @php
+                    $currentPanel = config('app.version');
+                    $targetPanel = $version->getSupportedPanel();
+                    $latestPanel = $version->getPanel();
+                    $upToDate = $version->isLatestSupportedPanel();
                 @endphp
-                @if ($version->isLatestSupportedPanel())
+                <div class="nightshift-admin-version-grid">
+                    <div class="nightshift-admin-version-chip">
+                        <span>Running panel</span>
+                        <strong>{{ $currentPanel }}</strong>
+                    </div>
+                    <div class="nightshift-admin-version-chip">
+                        <span>Latest Pterodactyl</span>
+                        <strong>{{ $latestPanel }}</strong>
+                    </div>
+                    <div class="nightshift-admin-version-chip">
+                        <span>Nightshift theme</span>
+                        <strong>{{ config('app.fork-version') }}</strong>
+                    </div>
+                    <div class="nightshift-admin-version-chip {{ $upToDate ? 'is-ok' : 'is-warn' }}">
+                        <span>Status</span>
+                        <strong>{{ $upToDate ? 'Up to date' : 'Update available' }}</strong>
+                    </div>
+                </div>
+                @if ($upToDate)
                     <span class="nightshift-admin-status"><i class="fa fa-check-circle"></i> System nominal</span>
-                    You are running Nightshift <code>{{ config('app.fork-version') }}</code> based on Pterodactyl Panel version <code>{{ config('app.version') }}</code>, the latest release in the {{ $panelLine }}.x line Nightshift supports. Your panel is up-to-date!
-                    @if ($upstreamNewer)
-                        <br><small>Upstream Pterodactyl <code>{{ $upstreamPanel }}</code> is a new major line. Nightshift {{ config('app.fork-version') }} stays pinned to {{ $panelLine }}.x until the theme is ported to it.</small>
-                    @endif
+                    <p class="nightshift-admin-system-line">
+                        Nightshift <code>{{ config('app.fork-version') }}</code> is running on Pterodactyl Panel <code>{{ $currentPanel }}</code>, the newest release it tracks. Nothing to do.
+                    </p>
                 @else
                     <span class="nightshift-admin-status nightshift-admin-status-warning"><i class="fa fa-exclamation-triangle"></i> Update available</span>
-                    Your panel is <strong>not up-to-date!</strong> The latest supported version is <a href="https://github.com/Pterodactyl/Panel/releases/v{{ $supportedPanel }}" target="_blank"><code>{{ $supportedPanel }}</code></a> and you are currently running version <code>{{ config('app.version') }}</code>. Nightshift {{ config('app.fork-version') }} is pinned to the Pterodactyl Panel {{ $panelLine }}.x line.
+                    <p class="nightshift-admin-system-line">
+                        The newest Pterodactyl release is
+                        <a href="https://github.com/pterodactyl/panel/releases/v{{ $latestPanel }}" target="_blank" rel="noopener noreferrer"><code>{{ $latestPanel }}</code></a>
+                        and this panel is running <code>{{ $currentPanel }}</code>. Nightshift <code>{{ config('app.fork-version') }}</code> reports against the <code>{{ $targetPanel }}</code> line — plan the panel upgrade before moving to it.
+                    </p>
                 @endif
             </div>
         </div>

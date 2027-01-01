@@ -337,3 +337,176 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   Modern admin dashboard pass
+   ========================================================================== */
+
+.nightshift-admin-version-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0.2rem 0 1.1rem;
+}
+
+.nightshift-admin-version-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid rgba(160, 178, 198, 0.16);
+    border-radius: 0.7rem;
+    background: linear-gradient(160deg, rgba(23, 33, 44, 0.92), rgba(11, 16, 23, 0.92));
+}
+
+.nightshift-admin-version-chip > span {
+    color: var(--nightshift-admin-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.nightshift-admin-version-chip > strong {
+    color: var(--nightshift-admin-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.nightshift-admin-version-chip.is-ok {
+    border-color: rgba(74, 222, 128, 0.32);
+    background: linear-gradient(160deg, rgba(20, 83, 45, 0.22), rgba(11, 16, 23, 0.92));
+}
+
+.nightshift-admin-version-chip.is-ok > strong {
+    color: #4ade80;
+}
+
+.nightshift-admin-version-chip.is-warn {
+    border-color: rgba(245, 158, 11, 0.36);
+    background: linear-gradient(160deg, rgba(245, 158, 11, 0.16), rgba(11, 16, 23, 0.92));
+}
+
+.nightshift-admin-version-chip.is-warn > strong {
+    color: var(--nightshift-admin-amber);
+}
+
+.nightshift-admin-system-line {
+    margin: 0.7rem 0 0 !important;
+    color: #c3d1dc;
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+.nightshift-admin-system-line code {
+    padding: 0.1rem 0.35rem;
+    border: 1px solid rgba(160, 178, 198, 0.18);
+    border-radius: 0.35rem;
+    background: rgba(8, 12, 17, 0.7);
+    color: var(--nightshift-admin-amber);
+    font-size: 0.78rem;
+}
+
+.nightshift-admin-system-line a {
+    color: var(--nightshift-admin-amber);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nightshift-admin-stats-grid {
+    gap: 0.75rem;
+}
+
+.nightshift-admin-stat {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.8rem;
+    transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.nightshift-admin-stat::after {
+    content: '';
+    position: absolute;
+    right: -2rem;
+    bottom: -2.5rem;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.14), transparent 70%);
+    pointer-events: none;
+}
+
+.nightshift-admin-stat:hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 158, 11, 0.4);
+}
+
+.nightshift-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+}
+
+.nightshift-admin-actions > div {
+    flex: 1 1 15rem;
+    float: none;
+    width: auto;
+}
+
+.nightshift-admin-action {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(160, 178, 198, 0.16) !important;
+    border-radius: 0.7rem !important;
+    background: linear-gradient(160deg, rgba(23, 33, 44, 0.92), rgba(11, 16, 23, 0.92)) !important;
+    color: var(--nightshift-admin-text) !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.nightshift-admin-action:hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 158, 11, 0.5) !important;
+}
+
+.nightshift-admin-action small {
+    color: var(--nightshift-admin-muted);
+    font-weight: 400;
+}
+
+.nightshift-admin-action-amber:hover,
+.nightshift-admin-action-coffee:hover,
+.nightshift-admin-action-whatsapp:hover {
+    background: linear-gradient(135deg, #f59e0b, #f97316) !important;
+    color: #241504 !important;
+}
+
+.nightshift-admin-action-amber:hover small,
+.nightshift-admin-action-coffee:hover small,
+.nightshift-admin-action-whatsapp:hover small {
+    color: rgba(36, 21, 4, 0.75);
+}
+
+@media (min-width: 720px) {
+    .nightshift-admin-version-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .nightshift-admin-system-copy .nightshift-admin-status {
+        display: inline-flex;
+    }
+
+    .nightshift-admin-actions > div {
+        flex: 1 1 100%;
+    }
+}

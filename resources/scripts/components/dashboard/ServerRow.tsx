@@ -7,6 +7,7 @@ import {
     faClock,
     faHdd,
     faMemory,
+    faMicrochip,
     faServer,
 } from '@fortawesome/free-solid-svg-icons';
 import { Link } from 'react-router-dom';
@@ -23,32 +24,34 @@ type CardStatus = ServerPowerState | 'loading';
 const StatusIndicatorBox = styled(GreyRowBox)<{ $status: CardStatus }>`
     position: relative;
     display: block;
-    border-radius: 0.75rem;
-    padding: 1rem;
+    border-radius: 0.9rem;
+    padding: 1rem 1rem 0.85rem;
     border: 1px solid
         ${({ $status }) =>
             $status === 'running'
-                ? 'rgba(34, 197, 94, 0.38)'
+                ? 'rgba(74, 222, 128, 0.3)'
                 : $status === 'offline'
-                ? 'rgba(239, 68, 68, 0.38)'
-                : 'rgba(245, 158, 11, 0.3)'};
+                ? 'rgba(248, 113, 113, 0.28)'
+                : 'rgba(245, 158, 11, 0.28)'};
     background: ${({ $status }) =>
         $status === 'running'
-            ? 'linear-gradient(145deg, rgba(20, 83, 45, 0.22), rgba(17, 24, 32, 0.94))'
+            ? 'linear-gradient(150deg, rgba(20, 83, 45, 0.2), rgba(17, 24, 32, 0.95) 55%)'
             : $status === 'offline'
-            ? 'linear-gradient(145deg, rgba(127, 29, 29, 0.18), rgba(17, 24, 32, 0.94))'
-            : 'rgba(17, 24, 32, 0.94)'};
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.16);
-    transition: transform 150ms ease, border-color 150ms ease;
+            ? 'linear-gradient(150deg, rgba(127, 29, 29, 0.16), rgba(17, 24, 32, 0.95) 55%)'
+            : 'linear-gradient(150deg, rgba(245, 158, 11, 0.12), rgba(17, 24, 32, 0.95) 55%)'};
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+    transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 
-    &:hover {
+    &:hover,
+    &:focus-within {
         transform: translateY(-2px);
+        box-shadow: 0 22px 46px rgba(0, 0, 0, 0.28);
         border-color: ${({ $status }) =>
             $status === 'running'
-                ? 'rgba(34, 197, 94, 0.7)'
+                ? 'rgba(74, 222, 128, 0.65)'
                 : $status === 'offline'
-                ? 'rgba(239, 68, 68, 0.7)'
-                : 'rgba(245, 158, 11, 0.65)'};
+                ? 'rgba(248, 113, 113, 0.6)'
+                : 'rgba(245, 158, 11, 0.6)'};
     }
 `;
 
@@ -106,8 +109,23 @@ export default ({ server, className }: { server: Server; className?: string }) =
         : '—';
     const createdAt = Number.isNaN(server.createdAt.getTime()) ? 'Unknown' : formatDate(server.createdAt);
 
+    const cpuPercent = stats ? Math.min(100, Math.max(0, stats.cpuUsagePercent)) : undefined;
+    const memoryPercent =
+        stats && server.limits.memory > 0
+            ? (stats.memoryUsageInBytes / (server.limits.memory * 1024 * 1024)) * 100
+            : undefined;
+    const diskPercent =
+        stats && server.limits.disk > 0
+            ? (stats.diskUsageInBytes / (server.limits.disk * 1024 * 1024)) * 100
+            : undefined;
+
     return (
         <StatusIndicatorBox className={className} $status={status}>
+            <Link
+                to={`/server/${server.id}`}
+                className={'nightshift-server-card-link'}
+                aria-label={`Open ${server.name}`}
+            />
             <div className='nightshift-server-card-header'>
                 <div className='nightshift-server-card-identity'>
                     <span className='nightshift-server-card-icon'>
@@ -131,32 +149,42 @@ export default ({ server, className }: { server: Server; className?: string }) =
                         <span className='nightshift-server-status-dot' />
                         {statusLabel}
                     </span>
-                    <Link
-                        to={`/server/${server.id}`}
-                        className='nightshift-server-open'
-                        aria-label={`Open ${server.name}`}
-                        title={`Open ${server.name}`}
-                    >
+                    <span className='nightshift-server-open' aria-hidden='true'>
                         <FontAwesomeIcon icon={faArrowRight} />
-                    </Link>
+                    </span>
                 </div>
             </div>
             {!!server.description && <p className='nightshift-server-card-description'>{server.description}</p>}
             <div className='nightshift-server-card-stats'>
                 <ServerMetric icon={faClock} label='Uptime' value={uptime} />
                 <ServerMetric
+                    icon={faMicrochip}
+                    label='CPU'
+                    value={stats ? `${stats.cpuUsagePercent.toFixed(2)}%` : '—'}
+                    percent={cpuPercent}
+                />
+                <ServerMetric
                     icon={faMemory}
                     label='RAM'
                     value={stats ? `${bytesToString(stats.memoryUsageInBytes)} / ${memoryLimit}` : '—'}
+                    percent={memoryPercent}
                     alarm={alarms.memory}
                 />
                 <ServerMetric
                     icon={faHdd}
                     label='Disk'
                     value={stats ? `${bytesToString(stats.diskUsageInBytes)} / ${diskLimit}` : '—'}
+                    percent={diskPercent}
                     alarm={alarms.disk}
                 />
-                <ServerMetric icon={faCalendarAlt} label='Created' value={createdAt} />
+            </div>
+            <div className='nightshift-server-card-foot'>
+                <span className='nightshift-server-card-created'>
+                    <FontAwesomeIcon icon={faCalendarAlt} /> Created {createdAt}
+                </span>
+                <span className='nightshift-server-card-cta'>
+                    Open server <FontAwesomeIcon icon={faArrowRight} />
+                </span>
             </div>
         </StatusIndicatorBox>
     );
@@ -166,19 +194,26 @@ const ServerMetric = ({
     icon,
     label,
     value,
+    percent,
     alarm = false,
 }: {
     icon: IconDefinition;
     label: string;
     value: string;
+    percent?: number;
     alarm?: boolean;
 }) => (
     <div className={`nightshift-server-metric${alarm ? ' nightshift-server-metric-alarm' : ''}`}>
-        <FontAwesomeIcon icon={icon} />
-        <div>
+        <div className='nightshift-server-metric-head'>
+            <FontAwesomeIcon icon={icon} />
             <span>{label}</span>
-            <strong>{value}</strong>
         </div>
+        <strong>{value}</strong>
+        {typeof percent === 'number' && (
+            <div className='nightshift-server-meter'>
+                <i style={{ width: `${Math.min(100, Math.max(0, percent))}%` }} />
+            </div>
+        )}
     </div>
 );
 

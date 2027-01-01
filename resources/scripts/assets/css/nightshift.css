@@ -1460,3 +1460,549 @@ a[class*='bg-']:hover {
         padding: 0.4rem 0.5rem;
     }
 }
+
+
+/* ==========================================================================
+   Trashcore landing: tour video, spring play badge, modal player
+   ========================================================================== */
+
+.nightshift-landing-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+}
+
+.nightshift-landing-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+}
+
+.nightshift-showcase {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--nightshift-border);
+    border-radius: 1rem;
+    background: rgba(8, 12, 17, 0.9);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    aspect-ratio: 16 / 10;
+}
+
+.nightshift-showcase-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.78;
+}
+
+.nightshift-showcase-fade {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(8, 12, 17, 0.1), rgba(8, 12, 17, 0.72) 70%),
+        linear-gradient(180deg, transparent 55%, rgba(8, 12, 17, 0.9));
+}
+
+.nightshift-showcase-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.75rem;
+    height: 4.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.24), rgba(8, 12, 17, 0.55) 70%);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+
+.nightshift-spring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: nightshift-spring-spin 5.5s linear infinite;
+}
+
+.nightshift-spring path {
+    fill: none;
+    stroke: var(--nightshift-amber);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.55));
+}
+
+.nightshift-showcase-play-icon {
+    position: relative;
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 0.28rem;
+    border-top: 0.62rem solid transparent;
+    border-bottom: 0.62rem solid transparent;
+    border-left: 1.05rem solid #fde68a;
+}
+
+.nightshift-showcase-play:hover {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.4), rgba(8, 12, 17, 0.55) 72%);
+}
+
+.nightshift-showcase-play:hover .nightshift-spring {
+    animation-duration: 2.6s;
+}
+
+@keyframes nightshift-spring-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.nightshift-showcase-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0.85rem;
+    left: 0;
+    margin: 0 !important;
+    color: var(--nightshift-text) !important;
+    font-size: 0.68rem !important;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.nightshift-video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(4, 7, 11, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+.nightshift-video-modal-inner {
+    position: relative;
+    width: min(56rem, 100%);
+}
+
+.nightshift-video-full {
+    display: block;
+    width: 100%;
+    max-height: 78vh;
+    border: 1px solid var(--nightshift-border);
+    border-radius: 0.9rem;
+    background: #04070b;
+}
+
+.nightshift-video-close {
+    position: absolute;
+    top: -2.6rem;
+    right: 0;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--nightshift-border);
+    border-radius: 999px;
+    background: rgba(17, 24, 32, 0.9);
+    color: var(--nightshift-text) !important;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+@media (min-width: 960px) {
+    .nightshift-landing-grid {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        align-items: center;
+        gap: 2rem;
+    }
+}
+
+/* ==========================================================================
+   Background audio toggle + panel assistant
+   ========================================================================== */
+
+.nightshift-audio-toggle,
+.nightshift-chat-toggle {
+    position: fixed;
+    bottom: 1.1rem;
+    z-index: 100000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.nightshift-audio-toggle {
+    right: 4.35rem;
+    border: 1px solid var(--nightshift-border);
+    background: rgba(17, 24, 32, 0.94);
+    color: var(--nightshift-amber) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+.nightshift-audio-toggle.is-muted {
+    color: var(--nightshift-muted) !important;
+}
+
+.nightshift-audio-toggle.is-waiting {
+    animation: nightshift-nudge 1.9s ease-in-out infinite;
+}
+
+@keyframes nightshift-nudge {
+    0%,
+    100% {
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(245, 158, 11, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 0 0.45rem rgba(245, 158, 11, 0);
+    }
+}
+
+.nightshift-chat-toggle {
+    right: 1.1rem;
+    border: 1px solid #d97706;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: #241504 !important;
+    box-shadow: 0 16px 36px rgba(245, 158, 11, 0.3);
+}
+
+.nightshift-chat-toggle.is-open {
+    background: rgba(17, 24, 32, 0.96);
+    border-color: var(--nightshift-border);
+    color: var(--nightshift-text) !important;
+}
+
+.nightshift-chat {
+    position: fixed;
+    right: 1.1rem;
+    bottom: 4.6rem;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    width: min(23rem, calc(100vw - 1.8rem));
+    height: min(31rem, calc(100vh - 7.5rem));
+    overflow: hidden;
+    border: 1px solid var(--nightshift-border);
+    border-radius: 1rem;
+    background: linear-gradient(180deg, rgba(17, 24, 32, 0.99), rgba(8, 12, 17, 0.99));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.nightshift-chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 0.9rem;
+    border-bottom: 1px solid var(--nightshift-border);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), transparent 60%);
+}
+
+.nightshift-chat-head strong {
+    display: block;
+    color: var(--nightshift-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.nightshift-chat-head span {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--nightshift-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.nightshift-chat-close {
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--nightshift-border);
+    border-radius: 50%;
+    background: rgba(8, 12, 17, 0.6);
+    color: var(--nightshift-muted) !important;
+    cursor: pointer;
+}
+
+.nightshift-chat-log {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.6rem;
+    overflow-y: auto;
+    padding: 0.85rem;
+    scrollbar-width: thin;
+}
+
+.nightshift-chat-msg {
+    max-width: 92%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.8rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+.nightshift-chat-msg.is-bot {
+    align-self: flex-start;
+    border: 1px solid rgba(160, 178, 198, 0.14);
+    border-bottom-left-radius: 0.3rem;
+    background: rgba(23, 33, 44, 0.9);
+    color: #d7e3ec;
+}
+
+.nightshift-chat-msg.is-user {
+    align-self: flex-end;
+    border-bottom-right-radius: 0.3rem;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: #241504;
+    font-weight: 600;
+}
+
+.nightshift-chat-msg.is-typing {
+    color: var(--nightshift-muted);
+    font-style: italic;
+}
+
+.nightshift-chat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0 0.85rem 0.5rem;
+}
+
+.nightshift-chat-chips button {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.08);
+    color: #fcd34d !important;
+    font-size: 0.66rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nightshift-chat-chips button:hover {
+    background: rgba(245, 158, 11, 0.18);
+}
+
+.nightshift-chat-form {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0.7rem;
+    border-top: 1px solid var(--nightshift-border);
+    background: rgba(8, 12, 17, 0.9);
+}
+
+.nightshift-chat-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--nightshift-border);
+    border-radius: 0.6rem;
+    background: rgba(17, 24, 32, 0.9);
+    color: var(--nightshift-text) !important;
+    font-size: 0.95rem;
+}
+
+.nightshift-chat-form input:focus {
+    border-color: rgba(245, 158, 11, 0.6);
+    outline: none;
+}
+
+.nightshift-chat-form button {
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #d97706;
+    border-radius: 0.6rem;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: #241504 !important;
+    cursor: pointer;
+}
+
+.nightshift-chat-form button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+@media (max-width: 480px) {
+    .nightshift-chat {
+        right: 0.6rem;
+        left: 0.6rem;
+        width: auto;
+        bottom: 4.4rem;
+    }
+
+    .nightshift-chat-toggle {
+        right: 0.9rem;
+    }
+
+    .nightshift-audio-toggle {
+        right: 4.05rem;
+    }
+}
+
+/* ==========================================================================
+   Server cards (dashboard)
+   ========================================================================== */
+
+.nightshift-server-card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+}
+
+.nightshift-server-card-link:focus-visible {
+    outline: 2px solid var(--nightshift-amber);
+    outline-offset: 2px;
+}
+
+.nightshift-server-card-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.nightshift-server-metric {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 0.55rem 0.6rem 0.6rem;
+}
+
+.nightshift-server-metric-head {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.nightshift-server-metric-head > svg {
+    flex: 0 0 auto;
+    color: var(--nightshift-amber);
+    font-size: 0.65rem;
+}
+
+.nightshift-server-metric-head span {
+    overflow: hidden;
+    color: var(--nightshift-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.54rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nightshift-server-metric strong {
+    display: block;
+    overflow: hidden;
+    color: var(--nightshift-text);
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nightshift-server-meter {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(160, 178, 198, 0.16);
+}
+
+.nightshift-server-meter > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f59e0b, #fb923c);
+    transition: width 400ms ease;
+}
+
+.nightshift-server-metric-alarm .nightshift-server-meter > i {
+    background: linear-gradient(90deg, #f59e0b, #f87171);
+}
+
+.nightshift-server-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.8rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(160, 178, 198, 0.1);
+}
+
+.nightshift-server-card-created {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--nightshift-muted);
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+}
+
+.nightshift-server-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--nightshift-amber);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nightshift-server-card-cta > svg {
+    font-size: 0.6rem;
+    transition: transform 150ms ease;
+}
+
+.nightshift-server-metric {
+    position: relative;
+    border-radius: 0.65rem;
+    background: rgba(8, 13, 19, 0.42);
+}
+
+@media (min-width: 640px) {
+    .nightshift-server-card-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.55rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .nightshift-server-card-actions {
+        justify-content: space-between;
+        margin-top: 0.7rem;
+    }
+
+    .nightshift-server-open {
+        width: 2.1rem;
+        height: 2.1rem;
+    }
+}

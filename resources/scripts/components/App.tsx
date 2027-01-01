@@ -15,6 +15,8 @@ import { ServerContext } from '@/state/server';
 import '@/assets/tailwind.css';
 import Spinner from '@/components/elements/Spinner';
 import { NightshiftThemeProvider } from '@/theme';
+import NightshiftAudio from '@/components/NightshiftAudio';
+import ChatAssistant from '@/components/ChatAssistant';
 
 const DashboardRouter = lazy(() => import(/* webpackChunkName: "dashboard" */ '@/routers/DashboardRouter'));
 const ServerRouter = lazy(() => import(/* webpackChunkName: "server" */ '@/routers/ServerRouter'));
@@ -88,6 +90,8 @@ const App = () => {
                                 </Route>
                             </Switch>
                         </Router>
+                        <NightshiftAudio />
+                        <ChatAssistant />
                     </div>
                 </NightshiftThemeProvider>
             </StoreProvider>

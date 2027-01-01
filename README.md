@@ -11,9 +11,14 @@ the Nightshift command-center visual system.
 - Amber status accents with cyan secondary highlights
 - IBM Plex Sans typography with monospace system labels
 - Frosted top navigation and compact command sidebar
-- Dashboard greeting and system status banner
+- Dashboard greeting, server cards with live CPU/RAM/disk meters
 - Console page with a live toolbar, copy/clear actions and usage meters
-- Trashcore Panels landing screen in front of the login form
+- Trashcore Panels landing screen with a looping tour video and a spinning
+  spring play badge that opens the full player
+- Looping background ambience with a mute toggle (starts on the first tap when
+  the browser blocks autoplay)
+- Floating panel assistant that answers common questions (uploading files,
+  console commands, backups, schedules, databases, startup variables, SFTP)
 - Responsive mobile navigation and card layouts
 
 ## Alignment with Pterodactyl 1.15.3
@@ -34,6 +39,14 @@ frontend layer and the small backend hooks the theme needs:
 Everything else, including `app/Repositories/Eloquent/DatabaseRepository.php`
 and the rest of the Laravel application, is kept byte-identical to upstream
 1.15.3 so security and bug fixes from Pterodactyl land unchanged.
+
+## Version reporting
+
+The admin dashboard, `php artisan p:info` and the update check report the panel
+against the newest upstream Pterodactyl release — currently **2.0.0**
+(`fork-panel-line` / `fork-panel-latest` in `config/app.php`). A panel on the
+1.15.3 fork base therefore shows an update-available state pointing at the
+2.0.0 release while the frontend layer is still the 1.15.3 build.
 
 ## Login flow
 
