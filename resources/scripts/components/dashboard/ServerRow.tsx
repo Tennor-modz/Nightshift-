@@ -89,8 +89,8 @@ export default ({ server, className }: { server: Server; className?: string }) =
         alarms.disk = isAlarmState(stats.diskUsageInBytes, server.limits.disk);
     }
 
-    const diskLimit = server.limits.disk !== 0 ? bytesToString(mbToBytes(server.limits.disk)) : 'Unlimited';
-    const memoryLimit = server.limits.memory !== 0 ? bytesToString(mbToBytes(server.limits.memory)) : 'Unlimited';
+    const diskLimit = server.limits.disk !== 0 ? bytesToString(mbToBytes(server.limits.disk)) : '\u221e';
+    const memoryLimit = server.limits.memory !== 0 ? bytesToString(mbToBytes(server.limits.memory)) : '\u221e';
     const status: CardStatus = stats?.status || (server.status === 'suspended' ? 'offline' : 'loading');
     const statusLabel =
         server.isNodeUnderMaintenance
