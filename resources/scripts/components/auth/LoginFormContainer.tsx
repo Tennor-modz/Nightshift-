@@ -29,7 +29,7 @@ const Container = styled.div`
 `;
 
 export default forwardRef<HTMLFormElement, Props>(({ title, ...props }, ref) => (
-    <Container>
+    <Container className={'nightshift-auth-shell'}>
         {title && (
             <h2 className='nightshift-auth-title' css={tw`text-3xl text-center text-neutral-100 font-medium py-4`}>
                 {title}
@@ -43,8 +43,8 @@ export default forwardRef<HTMLFormElement, Props>(({ title, ...props }, ref) => 
                         ↯
                     </span>
                     <div>
-                        <strong>nightshift</strong>
-                        <span>SERVER COMMAND</span>
+                        <strong>trashcore</strong>
+                        <span>panels</span>
                     </div>
                 </div>
                 <div className='nightshift-auth-fields'>{props.children}</div>

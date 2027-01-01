@@ -34,28 +34,28 @@
 }
 
 .primary {
-    @apply bg-blue-600 text-blue-50;
-    @apply hover:bg-blue-500 active:bg-blue-500 focus:ring-blue-400 focus:ring-opacity-75;
+    @apply bg-amber-500 text-neutral-900;
+    @apply hover:bg-amber-400 active:bg-amber-400 focus:ring-amber-400 focus:ring-opacity-60;
 
     &.secondary {
-        @apply hover:bg-blue-600 active:bg-blue-600;
+        @apply bg-transparent text-amber-400 hover:bg-amber-500/10 active:bg-amber-500/20;
     }
 
     &:disabled {
-        @apply bg-blue-500/75 text-blue-200/75;
+        @apply bg-amber-500/25 text-neutral-300/70;
     }
 }
 
 .text {
-    @apply bg-gray-500 text-gray-50;
-    @apply hover:bg-gray-400 active:bg-gray-400 focus:ring-gray-300 focus:ring-opacity-50;
+    @apply bg-gray-700 text-gray-50;
+    @apply hover:bg-gray-600 active:bg-gray-600 focus:ring-gray-500 focus:ring-opacity-50;
 
     &.secondary {
-        @apply hover:bg-gray-500 active:bg-gray-500;
+        @apply hover:bg-gray-700 active:bg-gray-700;
     }
 
     &:disabled {
-        @apply bg-gray-500/75 text-gray-200/75;
+        @apply bg-gray-700/60 text-gray-400/70;
     }
 }
 

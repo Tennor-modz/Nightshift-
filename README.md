@@ -1,18 +1,45 @@
 # Nightshift Pterodactyl Theme
 
 Nightshift is a dark, responsive Pterodactyl Panel theme fork for Panel
-version 1.15.2. It keeps the existing panel, server management, console,
+version 1.15.3. It keeps the existing panel, server management, console,
 authentication, and the existing sidebar functionality while applying
 the Nightshift command-center visual system.
 
 ## Nightshift visual system
 
 - Graphite and midnight-blue surfaces
-- Mint status accents with cyan secondary highlights
+- Amber status accents with cyan secondary highlights
 - IBM Plex Sans typography with monospace system labels
 - Frosted top navigation and compact command sidebar
 - Dashboard greeting and system status banner
+- Console page with a live toolbar, copy/clear actions and usage meters
+- Trashcore Panels landing screen in front of the login form
 - Responsive mobile navigation and card layouts
+
+## Alignment with Pterodactyl 1.15.3
+
+The fork tracks Pterodactyl Panel 1.15.3. Theme work is limited to the
+frontend layer and the small backend hooks the theme needs:
+
+- `resources/scripts/**` – restyled React application (theme tokens, sidebar,
+  console, dashboard, authentication screens).
+- `resources/scripts/assets/css/nightshift.css` – the Nightshift visual layer.
+- `resources/views/templates/wrapper.blade.php`,
+  `resources/views/layouts/admin.blade.php`,
+  `resources/views/admin/index.blade.php` – panel shell and admin chrome.
+- `public/themes/pterodactyl/css/admin-nightshift.css` – admin area skin.
+- `app/Http/Controllers/Api/Client/VpsController.php` and the `api:client.vps`
+  route – the dashboard VPS overview endpoint.
+
+Everything else, including `app/Repositories/Eloquent/DatabaseRepository.php`
+and the rest of the Laravel application, is kept byte-identical to upstream
+1.15.3 so security and bug fixes from Pterodactyl land unchanged.
+
+## Login flow
+
+`/auth/login` opens the Trashcore Panels landing screen. **Get Started**
+(or "Sign in") moves to `/auth/login?signin=1`, which renders the panel login
+form; the browser back button returns to the landing screen.
 
 ## Installation
 
@@ -37,7 +64,7 @@ php artisan queue:restart
 php artisan up
 ```
 
-Nightshift is pinned to Pterodactyl Panel 1.15.2. Do not apply this release to
+Nightshift is pinned to Pterodactyl Panel 1.15.3. Do not apply this release to
 another Panel version without first creating a compatible fork.
 
 ## Release builds

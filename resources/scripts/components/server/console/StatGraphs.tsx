@@ -17,8 +17,14 @@ export default () => {
     const limits = ServerContext.useStoreState((state) => state.server.data!.limits);
     const previous = useRef<Record<'tx' | 'rx', number>>({ tx: -1, rx: -1 });
 
-    const cpu = useChartTickLabel('CPU', limits.cpu, '%', 2);
-    const memory = useChartTickLabel('Memory', limits.memory, 'MiB');
+    const cpu = useChartTickLabel('CPU', limits.cpu, '%', 2, {
+        border: theme.colors.orange[400],
+        background: hexToRgba(theme.colors.orange[700], 0.45),
+    });
+    const memory = useChartTickLabel('Memory', limits.memory, 'MiB', undefined, {
+        border: theme.colors.cyan[400],
+        background: hexToRgba(theme.colors.cyan[700], 0.4),
+    });
     const network = useChart('Network', {
         sets: 2,
         options: {
@@ -36,8 +42,8 @@ export default () => {
             return {
                 ...opts,
                 label: !index ? 'Network In' : 'Network Out',
-                borderColor: !index ? theme.colors.orange[400] : theme.colors.red[400],
-                backgroundColor: hexToRgba(!index ? theme.colors.orange[700] : theme.colors.red[700], 0.5),
+                borderColor: !index ? theme.colors.cyan[400] : theme.colors.red[400],
+                backgroundColor: hexToRgba(!index ? theme.colors.cyan[700] : theme.colors.red[700], 0.4),
             };
         },
     });
@@ -80,7 +86,7 @@ export default () => {
                 legend={
                     <>
                         <Tooltip arrow content={'Inbound'}>
-                            <CloudDownloadIcon className={'mr-2 w-4 h-4 text-orange-400'} />
+                            <CloudDownloadIcon className={'mr-2 w-4 h-4 text-cyan-400'} />
                         </Tooltip>
                         <Tooltip arrow content={'Outbound'}>
                             <CloudUploadIcon className={'w-4 h-4 text-red-400'} />

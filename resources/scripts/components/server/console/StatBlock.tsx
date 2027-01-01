@@ -2,45 +2,42 @@ import React from 'react';
 import Icon from '@/components/elements/Icon';
 import { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
-import styles from './style.module.css';
 import useFitText from 'use-fit-text';
 import CopyOnClick from '@/components/elements/CopyOnClick';
 
 interface StatBlockProps {
     title: string;
     copyOnClick?: string;
-    color?: string | undefined;
     icon: IconDefinition;
     children: React.ReactNode;
     className?: string;
+    progress?: number;
 }
 
-export default ({ title, copyOnClick, icon, color, className, children }: StatBlockProps) => {
-    const { fontSize, ref } = useFitText({ minFontSize: 8, maxFontSize: 500 });
+export default ({ title, copyOnClick, icon, className, children, progress }: StatBlockProps) => {
+    const { fontSize, ref } = useFitText({ minFontSize: 9, maxFontSize: 500 });
+    const percent = typeof progress === 'number' ? Math.min(100, Math.max(0, progress)) : null;
 
     return (
         <CopyOnClick text={copyOnClick}>
-            <div className={classNames(styles.stat_block, 'bg-gray-800', className)}>
-                <div className={classNames(styles.status_bar, 'bg-gray-700')} />
-                <div className={classNames(styles.icon, 'bg-gray-900')}>
-                    <Icon
-                        icon={icon}
-                        className={classNames({
-                            'text-gray-100': !color || color === 'bg-gray-700',
-                            'text-gray-50': color && color !== 'bg-gray-700',
-                        })}
-                    />
+            <div className={classNames('nightshift-stat', className, { 'is-alarm': percent !== null && percent >= 90 })}>
+                <div className={'nightshift-stat-top'}>
+                    <span className={'nightshift-stat-icon'} aria-hidden={'true'}>
+                        <Icon icon={icon} />
+                    </span>
+                    <span className={'nightshift-stat-title'}>{title}</span>
                 </div>
-                <div className={'flex flex-col justify-center overflow-hidden w-full'}>
-                    <p className={'font-header font-medium leading-tight text-xs md:text-sm text-gray-200'}>{title}</p>
-                    <div
-                        ref={ref}
-                        className={'h-[1.75rem] w-full font-semibold text-gray-50 truncate'}
-                        style={{ fontSize }}
-                    >
-                        {children}
+                <div className={'nightshift-stat-value'} ref={ref} style={{ fontSize }}>
+                    {children}
+                </div>
+                {percent !== null && (
+                    <div className={'nightshift-stat-track'}>
+                        <div
+                            className={classNames('nightshift-stat-fill', { 'is-warn': percent >= 80 })}
+                            style={{ width: `${percent}%` }}
+                        />
                     </div>
-                </div>
+                )}
             </div>
         </CopyOnClick>
     );

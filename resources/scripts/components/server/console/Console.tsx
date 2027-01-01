@@ -15,47 +15,67 @@ import { debounce } from 'debounce';
 import { usePersistedState } from '@/plugins/usePersistedState';
 import { SocketEvent, SocketRequest } from '@/components/server/events';
 import classNames from 'classnames';
-import { ChevronDoubleRightIcon } from '@heroicons/react/solid';
 import NightshiftConfig from '@/config';
 
 import 'xterm/css/xterm.css';
 import styles from './style.module.css';
 
 const theme = {
-    background: th`colors.black`.toString(),
+    background: '#070b10',
+    foreground: '#dce7ef',
     cursor: 'transparent',
-    black: th`colors.black`.toString(),
-    red: '#E54B4B',
-    green: '#9ECE58',
-    yellow: '#FAED70',
-    blue: '#396FE2',
-    magenta: '#BB80B3',
-    cyan: '#2DDAFD',
-    white: '#d0d0d0',
-    brightBlack: 'rgba(255, 255, 255, 0.2)',
-    brightRed: '#FF5370',
-    brightGreen: '#C3E88D',
-    brightYellow: '#FFCB6B',
-    brightBlue: '#82AAFF',
-    brightMagenta: '#C792EA',
-    brightCyan: '#89DDFF',
+    black: '#0b1017',
+    red: '#f87171',
+    green: '#86efac',
+    yellow: '#fbbf24',
+    blue: '#7dd3fc',
+    magenta: '#c4b5fd',
+    cyan: '#67e8f9',
+    white: '#e2e8f0',
+    brightBlack: '#64748b',
+    brightRed: '#fca5a5',
+    brightGreen: '#bbf7d0',
+    brightYellow: '#fde68a',
+    brightBlue: '#bae6fd',
+    brightMagenta: '#ddd6fe',
+    brightCyan: '#a5f3fc',
     brightWhite: '#ffffff',
-    selection: '#FAF089',
+    selection: 'rgba(245, 158, 11, 0.35)',
 };
 
 const terminalProps: ITerminalOptions = {
     disableStdin: true,
     cursorStyle: 'underline',
     allowTransparency: true,
-    fontSize: 12,
+    fontSize: typeof window !== 'undefined' && window.innerWidth < 640 ? 11.5 : 12.5,
+    lineHeight: 1.35,
+    scrollback: 5000,
     fontFamily: th('fontFamily.mono'),
     rows: 30,
     theme: theme,
 };
 
+const fallbackCopy = (text: string, done: () => void) => {
+    try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        done();
+    } catch (e) {
+        console.error(e);
+    }
+};
+
 export default () => {
     const TERMINAL_PRELUDE = `\u001b[1m\u001b[33m${NightshiftConfig.TERMINAL_PRELUDE} \u001b[0m`;
     const ref = useRef<HTMLDivElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
     const terminal = useMemo(() => new Terminal({ ...terminalProps }), []);
     const fitAddon = new FitAddon();
     const searchAddon = new SearchAddon();
@@ -69,6 +89,7 @@ export default () => {
     const isTransferring = ServerContext.useStoreState((state) => state.server.data!.isTransferring);
     const [history, setHistory] = usePersistedState<string[]>(`${serverId}:command_history`, []);
     const [historyIndex, setHistoryIndex] = useState(-1);
+    const [copied, setCopied] = useState(false);
     // SearchBarAddon has hardcoded z-index: 999 :(
     const zIndex = `
     .xterm-search-bar__addon {
@@ -95,6 +116,19 @@ export default () => {
     const handlePowerChangeEvent = (state: string) =>
         terminal.writeln(TERMINAL_PRELUDE + 'Server marked as ' + state + '...\u001b[0m');
 
+    const submitCommand = () => {
+        const input = inputRef.current;
+        if (!input || !instance || !input.value.trim().length) {
+            return;
+        }
+
+        const command = input.value;
+        setHistory((prevHistory) => [command, ...(prevHistory || [])].slice(0, 32));
+        setHistoryIndex(-1);
+        instance.send('send command', command);
+        input.value = '';
+    };
+
     const handleCommandKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'ArrowUp') {
             const newIndex = Math.min(historyIndex + 1, history!.length - 1);
@@ -114,14 +148,47 @@ export default () => {
             e.currentTarget.value = history![newIndex] || '';
         }
 
-        const command = e.currentTarget.value;
-        if (e.key === 'Enter' && command.length > 0) {
-            setHistory((prevHistory) => [command, ...prevHistory!].slice(0, 32));
-            setHistoryIndex(-1);
-
-            instance && instance.send('send command', command);
-            e.currentTarget.value = '';
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            submitCommand();
         }
+    };
+
+    const copyLog = () => {
+        const buffer = terminal.buffer.active;
+        const lines: string[] = [];
+
+        for (let i = 0; i < buffer.length; i++) {
+            const line = buffer.getLine(i);
+            if (line) {
+                lines.push(line.translateToString(true));
+            }
+        }
+
+        const text = lines.join('\n').replace(/\s+$/, '');
+        if (!text.length) {
+            return;
+        }
+
+        const done = () => {
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 1600);
+        };
+
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+            fallbackCopy(text, done);
+        }
+    };
+
+    const clearLog = () => {
+        terminal.clear();
+        handleConsoleOutput('Console cleared on screen. Server output is still streaming.', true);
+    };
+
+    const jumpToLatest = () => {
+        terminal.scrollToBottom();
     };
 
     useEffect(() => {
@@ -200,35 +267,77 @@ export default () => {
     }, [connected, instance]);
 
     return (
-        <div className={classNames(styles.terminal, 'relative')}>
-            <SpinnerOverlay visible={!connected} size={'large'} />
-            <div
-                className={classNames(styles.container, styles.overflows_container, { 'rounded-b': !canSendCommands })}
-            >
-                <div className={'h-full'}>
-                    <div id={styles.terminal} ref={ref} />
+        <div className={'nightshift-console'}>
+            <div className={'nightshift-console-bar'}>
+                <div className={'nightshift-console-bar-left'}>
+                    <span className={classNames('nightshift-console-live', { 'is-live': connected })}>
+                        {connected ? 'Live' : 'Connecting'}
+                    </span>
+                    <span className={'nightshift-console-bar-title'}>server console</span>
+                </div>
+                <div className={'nightshift-console-bar-actions'}>
+                    <button
+                        type={'button'}
+                        className={classNames('nightshift-console-action', { 'is-done': copied })}
+                        onClick={copyLog}
+                        title={'Copy the console output'}
+                    >
+                        {copied ? 'Copied' : 'Copy log'}
+                    </button>
+                    <button
+                        type={'button'}
+                        className={'nightshift-console-action'}
+                        onClick={clearLog}
+                        title={'Clear the on-screen console'}
+                    >
+                        Clear
+                    </button>
+                    <button
+                        type={'button'}
+                        className={'nightshift-console-action'}
+                        onClick={jumpToLatest}
+                        title={'Scroll to the newest output'}
+                    >
+                        Latest
+                    </button>
+                </div>
+            </div>
+            <div className={'nightshift-console-stage'}>
+                <SpinnerOverlay visible={!connected} size={'large'} />
+                <div className={styles.container}>
+                    <div className={'h-full'}>
+                        <div id={styles.terminal} ref={ref} />
+                    </div>
                 </div>
             </div>
             {canSendCommands && (
-                <div className={classNames('relative', styles.overflows_container)}>
+                <div className={'nightshift-console-input'}>
+                    <span className={'nightshift-console-prompt'} aria-hidden={'true'}>
+                        &rsaquo;
+                    </span>
                     <input
+                        ref={inputRef}
                         className={classNames('peer', styles.command_input)}
                         type={'text'}
-                        placeholder={'Type a command...'}
+                        placeholder={'Send a command…'}
                         aria-label={'Console command input.'}
                         disabled={!instance || !connected}
                         onKeyDown={handleCommandKeyDown}
                         autoCorrect={'off'}
                         autoCapitalize={'none'}
+                        autoComplete={'off'}
+                        spellCheck={false}
+                        enterKeyHint={'send'}
                     />
-                    <div
-                        className={classNames(
-                            'text-gray-100 peer-focus:text-gray-50 peer-focus:animate-pulse',
-                            styles.command_icon
-                        )}
+                    <button
+                        type={'button'}
+                        className={'nightshift-console-send'}
+                        onClick={submitCommand}
+                        disabled={!instance || !connected}
+                        aria-label={'Send command'}
                     >
-                        <ChevronDoubleRightIcon className={'w-4 h-4'} />
-                    </div>
+                        Send
+                    </button>
                 </div>
             )}
         </div>

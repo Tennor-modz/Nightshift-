@@ -49,13 +49,13 @@ function getDefaultOptions(theme: { colors: { gray: ColorScale }; fonts: { sans:
                 type: 'linear',
                 grid: {
                     display: true,
-                    color: theme.colors.gray[700],
+                    color: hexToRgba(theme.colors.gray[700], 0.4),
                     drawBorder: false,
                 },
                 ticks: {
                     display: true,
                     count: 3,
-                    color: theme.colors.gray[200],
+                    color: hexToRgba(theme.colors.gray[200], 0.55),
                     font: {
                         family: theme.fonts.sans,
                         size: 11,
@@ -152,9 +152,18 @@ function useChart(label: string, opts?: UseChartOptions) {
     return { props: { data, options }, push, clear };
 }
 
-function useChartTickLabel(label: string, max: number, tickLabel: string, roundTo?: number) {
+function useChartTickLabel(
+    label: string,
+    max: number,
+    tickLabel: string,
+    roundTo?: number,
+    colors?: { border: string; background: string }
+) {
     return useChart(label, {
         sets: 1,
+        callback: colors
+            ? (opts) => ({ ...opts, borderColor: colors.border, backgroundColor: colors.background })
+            : undefined,
         options: {
             scales: {
                 y: {

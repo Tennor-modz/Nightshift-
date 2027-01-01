@@ -1,63 +1,50 @@
-.stat_block {
-    @apply flex items-center rounded shadow-lg relative;
-    @apply col-span-3 md:col-span-2 lg:col-span-6;
-    @apply px-3 py-2 md:p-3 lg:p-4;
+.container {
+    @apply relative flex-1 bg-black font-mono text-sm;
+    height: 100%;
+    padding: 0.55rem 0.7rem 0.7rem;
 
-    & > .status_bar {
-        @apply w-1 h-full absolute left-0 top-0 rounded-l sm:hidden;
+    & #terminal {
+        height: 100%;
     }
 
-    & > .icon {
-        @apply hidden flex-shrink-0 items-center justify-center rounded-lg shadow-md w-12 h-12;
-        @apply transition-colors duration-500;
-        @apply sm:flex sm:mr-4;
+    & :global(.xterm) {
+        height: 100%;
+    }
 
-        & > svg {
-            @apply w-6 h-6 m-auto;
-        }
+    & :global(.xterm-viewport) {
+        background-color: transparent !important;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+    }
+
+    & :global(.xterm-viewport::-webkit-scrollbar) {
+        width: 6px;
+    }
+
+    & :global(.xterm-viewport::-webkit-scrollbar-thumb) {
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.35);
     }
 }
 
-.terminal {
-    @apply flex flex-col w-full;
+.command_input {
+    @apply w-full flex-1 bg-transparent px-1 py-2 font-mono text-gray-100;
+    @apply border-0 outline-none focus:ring-0 focus-visible:outline-none;
+    font-size: 1rem;
+    line-height: 1.4;
 
-    & .overflows_container {
-        @apply -ml-4 sm:ml-0;
-        width: calc(100% + 2rem);
-
-        @screen sm {
-            @apply w-full;
-        }
+    &::placeholder {
+        color: rgba(135, 149, 165, 0.75);
     }
 
-    & > .container {
-        @apply rounded-t p-1 sm:p-2 bg-black min-h-[16rem] flex-1 font-mono text-sm;
-
-        & #terminal {
-            @apply h-full;
-
-            &::-webkit-scrollbar-track {
-                @apply w-2;
-            }
-
-            &::-webkit-scrollbar-thumb {
-                @apply bg-slate-800;
-            }
-        }
-    }
-
-    & .command_icon {
-        @apply flex items-center top-0 left-0 absolute z-10 select-none h-full px-3 transition-colors duration-100;
-    }
-
-    & .command_input {
-        @apply relative bg-gray-900 px-2 text-gray-100 pl-10 pr-4 py-2 w-full font-mono text-sm sm:rounded-b;
-        @apply focus:ring-0 outline-none focus-visible:outline-none;
-        @apply border-0 border-b-2 border-transparent transition-colors duration-100;
-        @apply active:border-cyan-500 focus:border-cyan-500;
+    @screen sm {
+        font-size: 0.85rem;
     }
 }
 
 .chart_container {
-    @apply rounded shadow-lg pt-2 relative bg-gray-800;
+    @apply relative overflow-hidden rounded;
+    border: 1px solid var(--nightshift-border);
+    background: linear-gradient(180deg, rgba(17, 24, 32, 0.96), rgba(11, 16, 23, 0.96));
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
 }
