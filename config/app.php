@@ -20,7 +20,7 @@ return [
     | change this value if you are not maintaining your own internal versions.
     */
 
-    'fork-version' => '1.1.0-nightshift',
+    'fork-version' => '1.15.3',
 
     // Pterodactyl release line this Nightshift build reports against. The admin dashboard
     // and `php artisan p:info` compare the running panel with the newest upstream release.

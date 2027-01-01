@@ -152,6 +152,8 @@
                             @endforeach
                         </div>
                     </div>
+                    @include('admin.partials.nightshift-tabs')
+
                     @yield('content')
                 </section>
             </div>

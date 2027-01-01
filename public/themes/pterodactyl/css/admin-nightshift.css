@@ -510,3 +510,91 @@
         flex: 1 1 100%;
     }
 }
+
+/* ==========================================================================
+   Professional tab navigation (admin + panel)
+   ========================================================================== */
+
+.nightshift-tabbar {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    padding: 0.45rem;
+    border: 1px solid rgba(160, 178, 198, 0.14);
+    border-radius: 0.8rem;
+    background: rgba(11, 16, 23, 0.92);
+    scrollbar-width: none;
+}
+
+.nightshift-tabbar::-webkit-scrollbar {
+    display: none;
+}
+
+.nightshift-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+    color: #8795a5 !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.nightshift-tab:hover {
+    color: #e6eef5 !important;
+    background: rgba(245, 158, 11, 0.08);
+}
+
+.nightshift-tab.is-active {
+    color: #241504 !important;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border-color: #d97706;
+}
+
+.nightshift-tab i {
+    font-size: 0.8rem;
+}
+
+.nightshift-admin .nav-tabs,
+.nightshift-admin .nav-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(160, 178, 198, 0.16);
+    scrollbar-width: none;
+}
+
+.nightshift-admin .nav-tabs::-webkit-scrollbar,
+.nightshift-admin .nav-pills::-webkit-scrollbar {
+    display: none;
+}
+
+.nightshift-admin .nav-tabs > li,
+.nightshift-admin .nav-pills > li {
+    float: none;
+}
+
+.nightshift-admin .nav-tabs > li > a,
+.nightshift-admin .nav-pills > li > a {
+    border: 0 !important;
+    border-radius: 0.5rem 0.5rem 0 0;
+    color: #8795a5;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nightshift-admin .nav-tabs > li.active > a,
+.nightshift-admin .nav-tabs > li.active > a:hover,
+.nightshift-admin .nav-pills > li.active > a {
+    color: #fbbf24 !important;
+    background: rgba(245, 158, 11, 0.1) !important;
+    border-bottom: 2px solid #f59e0b !important;
+}
