@@ -52,7 +52,7 @@
                     </p>
                     @if ($latestPanel && $latestPanel !== $currentPanel)
                         <p class="nightshift-admin-system-note">
-                            Upstream Pterodactyl <code>{{ $latestPanel }}</code> is published. Nightshift <code>{{ config(app.fork-version) }}</code> tracks the <code>{{ $targetPanel }}</code> line and will report an update once that release is supported.
+                            Upstream Pterodactyl <code>{{ $latestPanel }}</code> is published. Nightshift <code>{{ config('app.fork-version') }}</code> tracks the <code>{{ $targetPanel }}</code> line and will report an update once that release is supported.
                         </p>
                     @endif
                 @else
