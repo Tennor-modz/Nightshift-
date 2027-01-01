@@ -50,6 +50,11 @@
                     <p class="nightshift-admin-system-line">
                         Nightshift <code>{{ config('app.fork-version') }}</code> is running on Pterodactyl Panel <code>{{ $currentPanel }}</code>, the newest release it tracks. Nothing to do.
                     </p>
+                    @if ($latestPanel && $latestPanel !== $currentPanel)
+                        <p class="nightshift-admin-system-note">
+                            Upstream Pterodactyl <code>{{ $latestPanel }}</code> is published. Nightshift <code>{{ config(app.fork-version) }}</code> tracks the <code>{{ $targetPanel }}</code> line and will report an update once that release is supported.
+                        </p>
+                    @endif
                 @else
                     <span class="nightshift-admin-status nightshift-admin-status-warning"><i class="fa fa-exclamation-triangle"></i> Update available</span>
                     <p class="nightshift-admin-system-line">

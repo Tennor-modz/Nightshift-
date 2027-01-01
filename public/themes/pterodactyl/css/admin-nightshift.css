@@ -598,3 +598,19 @@
     background: rgba(245, 158, 11, 0.1) !important;
     border-bottom: 2px solid #f59e0b !important;
 }
+
+.nightshift-admin-system-note {
+    margin: 0.6rem 0 0 !important;
+    color: var(--nightshift-admin-muted);
+    font-size: 0.76rem;
+    line-height: 1.6;
+}
+
+.nightshift-admin-system-note code {
+    padding: 0.08rem 0.3rem;
+    border: 1px solid rgba(160, 178, 198, 0.16);
+    border-radius: 0.3rem;
+    background: rgba(8, 12, 17, 0.6);
+    color: #c3d1dc;
+    font-size: 0.72rem;
+}

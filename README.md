@@ -42,11 +42,11 @@ and the rest of the Laravel application, is kept byte-identical to upstream
 
 ## Version reporting
 
-The admin dashboard, `php artisan p:info` and the update check report the panel
-against the newest upstream Pterodactyl release — currently **2.0.0**
-(`fork-panel-line` / `fork-panel-latest` in `config/app.php`). A panel on the
-1.15.3 fork base therefore shows an update-available state pointing at the
-2.0.0 release while the frontend layer is still the 1.15.3 build.
+The admin dashboard, `php artisan p:info` and the update check compare the panel with
+the release line Nightshift supports — `fork-panel-line` / `fork-panel-latest` in
+`config/app.php`, currently the **1.15.x** line (`1.15.3`). A panel on that line
+reports an up-to-date, green status while the newest upstream Pterodactyl release
+(2.0.0) is shown as informational context only.
 
 ## Login flow
 
